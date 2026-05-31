@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section class="gallery">
+        <h1>Galeria de Laryan ❤️</h1>
+        <div class="categories">
+            <ul>
+                <li class="filter-item active" data-filter="Todos">Todos</li>
+                <li class="filter-item" data-filter="Diciembre">Diciembre</li>
+                <li class="filter-item" data-filter="Enero">Enero</li>
+                <li class="filter-item" data-filter="Marzo">Marzo</li>
+                <li class="filter-item" data-filter="Abril">Abril</li>
+                <li class="filter-item" data-filter="Mayo">Mayo</li>
+            </ul>
+        </div>
+        <div class="gallery_images">
+            <div class="gallery_card Diciembre">
+                <img src="Imagenes/Diciembre 1.JPG" alt="">
+                <div class="overlay"></div>
+                <div class="card_info">
+                    <p>14/12/2025</p>
+                </div>
+            </div>
+            <div class="gallery_card Diciembre">
+                <img src="Imagenes/Diciembre 2.JPG" alt="">
+                <div class="overlay"></div>
+                <div class="card_info">
+                    <p>14/12/2025</p>
+                </div>
+            </div>
+            <div class="gallery_card Diciembre">
+                <img src="Imagenes/Diciembre 3.JPG" alt="">
+                <div class="overlay"></div>
+                <div class="card_info">
+                    <p>14/12/2025</p>
+                </div>
+            </div>
+            <div class="gallery_card Enero">
+                <img src="Imagenes/Enero (1).jpg" alt="">
+                <div class="overlay"></div>
+                <div class="card_info">
+                    <p>18/01/2026</p>
+                </div>
+            </div>
+            <div class="gallery_card Enero">
+                <img src="ImageneS/Enero (2).jpg" alt="">
+                <div class="overlay"></div>
+                <div class="card_info">
+                    <p>18/01/2026</p>
+                </div>
+            </div>
+            <div class="gallery_card Enero">
+                <img src="Imagenes/Enero (3).jpg" alt="">
+                <div class="overlay"></div>
+                <div class="card_info">
+                    <p>18/01/2026</p>
+                </div>
+            </div>
+            <div class="gallery_card Marzo">
+                <img src="Imagenes/Marzo (1).jpeg" alt="">
+                <div class="overlay"></div>
+                <div class="card_info">
+                    <p>27/03/2026</p>
+                </div>
+            </div>
+            <div class="gallery_card Marzo">
+                <img src="Imagenes/Marzo (2).jpeg" alt="">
+                <div class="overlay"></div>
+                <div class="card_info">
+                    <p>27/03/2026</p>
+                </div>
+            </div>
+            <div class="gallery_card Marzo">
+                <img src="Imagenes/Marzo (3).jpeg" alt="">
+                <div class="overlay"></div>
+                <div class="card_info">
+                    <p>27/03/2026</p>
+                </div>
+            </div>
+            <div class="gallery_card Abril">
+                <img src="Imagenes/Abril (3).jpeg" alt="">
+                <div class="overlay"></div>
+                <div class="card_info">
+                    <p>02/04/2026</p>
+                </div>
+            </div>
+            <div class="gallery_card Abril">
+                <img src="Imagenes/Abril (2).jpeg" alt="">
+                <div class="overlay"></div>
+                <div class="card_info">
+                    <p>04/04/2026</p>
+                </div>
+            </div>
+            <div class="gallery_card Abril">
+                <img src="Imagenes/Abril (1).jpeg" alt="">
+                <div class="overlay"></div>
+                <div class="card_info">
+                    <p>17/04/2026</p>
+                </div>
+            </div>
+            <div class="gallery_card Mayo">
+                <img src="Imagenes/Mayo (3).jpeg" alt="">
+                <div class="overlay"></div>
+                <div class="card_info">
+                    <p>01/05/2026</p>
+                </div>
+            </div>
+            <div class="gallery_card Mayo">
+                <img src="Imagenes/Mayo (2).jpeg" alt="">
+                <div class="overlay"></div>
+                <div class="card_info">
+                    <p>01/05/2026</p>
+                </div>
+            </div>
+            <div class="gallery_card Mayo">
+                <img src="Imagenes/Mayo (1).jpeg" alt="">
+                <div class="overlay"></div>
+                <div class="card_info">
+                    <p>18/05/2026</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+<script>
+    const filterElements = document.querySelector(".categories");
+    const galleryItems = document.querySelectorAll(".gallery_card")
+    filterElements.addEventListener("click",(event)=>{
+        if(event.target.classList.contains("filter-item")){
+            filterElements.querySelector(".active").classList.remove("active");
+            event.target.classList.add("active")
+            const filterValue = event.target.getAttribute("data-filter")
+            galleryItems.forEach(item=>{
+                if(item.classList.contains(filterValue)  || filterValue =="Todos"){
+                    item.classList.remove("hide")
+                    item.classList.add("show")
+                }else{
+                    item.classList.add("hide")
+                    item.classList.remove("show")
+                }
+            })
+        }
+    })
+</script>
+</html>
